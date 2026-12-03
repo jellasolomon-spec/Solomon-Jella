@@ -1,0 +1,593 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jella's Boutique</title>
+
+<style>
+* {
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ scroll-behavior:smooth;
+}
+
+body {
+ font-family:Georgia,serif;
+ background:#fff8fb;
+ color:#60394d;
+}
+
+header {
+ background:#f3c5d8;
+ padding:25px;
+ text-align:center;
+}
+
+header h1 {
+ font-size:40px;
+ color:#853d60;
+}
+
+header p {
+ letter-spacing:4px;
+ margin-top:10px;
+}
+
+nav {
+ background:#793c59;
+ padding:15px;
+ text-align:center;
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+
+nav a {
+ color:white;
+ text-decoration:none;
+ margin:8px;
+ font-size:13px;
+ display:inline-block;
+}
+
+nav a:hover {
+ color:#ffb8d4;
+}
+
+.hero {
+ min-height:480px;
+ background:linear-gradient(#32102066,#32102066),
+ url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1400') center/cover;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ color:white;
+ padding:25px;
+}
+
+.hero h2 {
+ font-size:clamp(35px,6vw,55px);
+ margin-bottom:20px;
+}
+
+.btn {
+ display:inline-block;
+ background:#edb2ca;
+ color:#63354b;
+ border:none;
+ padding:13px 25px;
+ margin:12px 0;
+ cursor:pointer;
+ text-decoration:none;
+ border-radius:5px;
+}
+
+section {
+ padding:55px 7%;
+ text-align:center;
+}
+
+.section-title {
+ font-size:32px;
+ color:#944c6c;
+ margin-bottom:20px;
+}
+
+.subtitle {
+ margin-bottom:30px;
+ line-height:1.7;
+}
+
+.products {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:22px;
+}
+
+.product {
+ background:white;
+ border-radius:14px;
+ padding:12px;
+ box-shadow:0 5px 20px #a65b7918;
+ transition:.3s;
+}
+
+.product:hover {
+ transform:translateY(-7px);
+}
+
+.product img {
+ width:100%;
+ height:260px;
+ object-fit:cover;
+ border-radius:10px;
+}
+
+.product h3 {
+ margin:12px 0;
+}
+
+.price {
+ color:#bc6487;
+ font-weight:bold;
+}
+
+.new,.gallery-section {
+ background:#fce8f0;
+}
+
+.gallery {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+ gap:15px;
+}
+
+.gallery img {
+ width:100%;
+ height:240px;
+ object-fit:cover;
+ border-radius:12px;
+}
+
+.about {
+ background:#fff0f5;
+ line-height:2;
+}
+
+.about p {
+ max-width:750px;
+ margin:auto;
+}
+
+.banner {
+ background:#f5d7e3;
+ padding:45px 15px;
+ text-align:center;
+ line-height:2;
+}
+
+.cart-item {
+ background:white;
+ padding:15px;
+ margin:12px auto;
+ border-radius:10px;
+ max-width:600px;
+}
+
+input,textarea {
+ width:100%;
+ max-width:450px;
+ padding:13px;
+ border:1px solid #dda8bf;
+ border-radius:7px;
+ font-size:15px;
+}
+
+textarea {
+ min-height:90px;
+}
+
+.payment-option {
+ display:block;
+ margin:12px;
+}
+
+.payment-option input {
+ width:auto;
+}
+
+.contact {
+ background:#793c59;
+ color:white;
+}
+
+.contact h2 {
+ color:#ffd8e7;
+}
+
+.contact p {
+ margin:12px;
+}
+
+footer {
+ background:#482538;
+ color:white;
+ padding:25px;
+ text-align:center;
+ line-height:2;
+}
+
+#gcashInfo {
+ display:none;
+ background:white;
+ color:#60394d;
+ padding:15px;
+ margin:15px auto;
+ max-width:450px;
+ border-radius:10px;
+}
+
+@media(max-width:600px) {
+ header h1 {font-size:32px;}
+ nav a {font-size:11px;margin:5px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Jella's Boutique</h1>
+<p>FASHION • STYLE • CONFIDENCE</p>
+</header>
+
+<nav>
+<a href="#home">HOME</a>
+<a href="#new">NEW ARRIVALS</a>
+<a href="#collection">SHOP</a>
+<a href="#gallery">GALLERY</a>
+<a href="#cart">MY CART</a>
+<a href="#about">ABOUT</a>
+<a href="#contact">CONTACT</a>
+</nav>
+
+<!-- HOME -->
+<div class="hero" id="home">
+<h2>Welcome to Jella's Boutique</h2>
+<p>Where Fashion Meets Confidence!</p>
+<a href="#collection" class="btn">EXPLORE COLLECTION</a>
+</div>
+
+<!-- NEW ARRIVALS -->
+<section class="new" id="new">
+<h2 class="section-title">New Arrivals</h2>
+<p class="subtitle">Discover our latest fashion favorites!</p>
+
+<div class="products">
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600">
+<h3>Elegant Dress</h3>
+<p class="price">₱450</p>
+<button class="btn" onclick="addToCart('Elegant Dress',450)">ADD TO CART</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?w=600">
+<h3>Chic Outfit</h3>
+<p class="price">₱350</p>
+<button class="btn" onclick="addToCart('Chic Outfit',350)">ADD TO CART</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600">
+<h3>Classy Handbag</h3>
+<p class="price">₱550</p>
+<button class="btn" onclick="addToCart('Classy Handbag',550)">ADD TO CART</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600">
+<h3>Fashion Look</h3>
+<p class="price">₱500</p>
+<button class="btn" onclick="addToCart('Fashion Look',500)">ADD TO CART</button>
+</div>
+
+</div>
+</section>
+
+<!-- COLLECTION -->
+<section id="collection">
+<h2 class="section-title">Our Collections</h2>
+<p class="subtitle">Find your own style and express your beauty.</p>
+
+<div class="products">
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600">
+<h3>Beautiful Dress</h3>
+<p class="price">₱450</p>
+<button class="btn" onclick="addToCart('Beautiful Dress',450)">ADD TO CART</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=600">
+<h3>Trendy Tops</h3>
+<p class="price">₱250</p>
+<button class="btn" onclick="addToCart('Trendy Tops',250)">ADD TO CART</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600">
+<h3>Luxury Bag</h3>
+<p class="price">₱550</p>
+<button class="btn" onclick="addToCart('Luxury Bag',550)">ADD TO CART</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600">
+<h3>Fashion Jewelry</h3>
+<p class="price">₱150</p>
+<button class="btn" onclick="addToCart('Fashion Jewelry',150)">ADD TO CART</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600">
+<h3>Stylish Shoes</h3>
+<p class="price">₱650</p>
+<button class="btn" onclick="addToCart('Stylish Shoes',650)">ADD TO CART</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=600">
+<h3>Fashion Outfit</h3>
+<p class="price">₱400</p>
+<button class="btn" onclick="addToCart('Fashion Outfit',400)">ADD TO CART</button>
+</div>
+
+</div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+<h2 class="section-title">Fashion Gallery</h2>
+<p class="subtitle">A little inspiration for your everyday style.</p>
+
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600">
+<img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600">
+<img src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?w=600">
+<img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=600">
+<img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=600">
+<img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600">
+</div>
+</section>
+
+<!-- CART -->
+<section id="cart">
+<h2 class="section-title">🛍️ My Shopping Cart</h2>
+<div id="cartItems">
+<p>Your cart is empty.</p>
+</div>
+<h3 id="total">Total: ₱0.00</h3>
+<button class="btn" onclick="showCheckout()">PROCEED TO CHECKOUT</button>
+</section>
+
+<!-- CHECKOUT -->
+<section id="checkout" style="display:none;background:#fce5ee;">
+<h2 class="section-title">💕 Checkout Information</h2>
+
+<form id="orderForm">
+
+<input id="customer" placeholder="Full Name" required>
+<br><br>
+
+<input id="phone" type="tel" placeholder="Phone Number" required>
+<br><br>
+
+<input id="email" type="email" placeholder="Email Address" required>
+<br><br>
+
+<textarea id="address" placeholder="Complete Delivery Address" required></textarea>
+
+<br><br>
+<h3>Choose Payment Method</h3>
+
+<label class="payment-option">
+<input type="radio" name="payment" value="Cash on Delivery" required>
+Cash on Delivery (COD)
+</label>
+
+<label class="payment-option">
+<input type="radio" name="payment" value="GCash">
+GCash
+</label>
+
+<div id="gcashInfo">
+<h3>GCash Payment Details</h3>
+<p>GCash Number: YOUR GCASH NUMBER</p>
+<p>Account Name: YOUR ACCOUNT NAME</p>
+<p>Replace these sample details with your actual payment details.</p>
+</div>
+
+<br>
+<h3 id="checkoutTotal">Total: ₱0.00</h3>
+
+<button type="submit" class="btn">PLACE MY ORDER 💗</button>
+</form>
+
+<div id="confirmation"></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+<h2 class="section-title">About Jella's Boutique</h2>
+<p>
+Welcome to Jella's Boutique! A place where fashion,
+beauty, and confidence come together.
+
+We offer fashionable clothing, beautiful dresses,
+stylish bags, shoes, and accessories for people
+who love expressing their unique style.
+
+Our mission is to make everyone feel confident,
+beautiful, and special through fashion.
+
+Thank you for visiting Jella's Boutique!
+</p>
+</section>
+
+<div class="banner">
+<h2>BE YOUR OWN KIND OF BEAUTIFUL</h2>
+<p>Wear what makes you happy. Shine with confidence!</p>
+</div>
+
+<!-- LAST SECTION: CONTACT -->
+<section class="contact" id="contact">
+<h2 class="section-title">Contact Us</h2>
+<p>We would love to hear from you!</p>
+<p>👩 Owner: Jella</p>
+<p>📱 Phone: 0951-4635-852</p>
+<p>✉ Email: jellasboutique@gmail.com</p>
+<p>📘 Facebook: Jella's Boutique</p>
+<p>📍 Location: San Remigio, Antique</p>
+</section>
+
+<footer>
+<h3>Jella's Boutique</h3>
+<p>Fashion is a way to express who you are.</p>
+<p>© 2026 Jella's Boutique. All Rights Reserved.</p>
+</footer>
+
+<script>
+let cart = [];
+
+function addToCart(name,price) {
+ let item=cart.find(p=>p.name===name);
+
+ if(item) {
+  item.qty++;
+ } else {
+  cart.push({name,price,qty:1});
+ }
+
+ updateCart();
+ alert(name+" added to your cart!");
+}
+
+function updateCart() {
+ let html="";
+ let total=0;
+
+ cart.forEach((item,index)=>{
+  let subtotal=item.price*item.qty;
+  total+=subtotal;
+
+  html+=`
+  <div class="cart-item">
+  <h3>${item.name}</h3>
+  <p>Price: ₱${item.price.toFixed(2)}</p>
+  <button onclick="changeQty(${index},-1)">-</button>
+  ${item.qty}
+  <button onclick="changeQty(${index},1)">+</button>
+  <button onclick="removeItem(${index})">Remove</button>
+  <p>Subtotal: ₱${subtotal.toFixed(2)}</p>
+  </div>`;
+ });
+
+ document.getElementById("cartItems").innerHTML=
+ html||"<p>Your cart is empty.</p>";
+
+ document.getElementById("total").innerText=
+ "Total: ₱"+total.toFixed(2);
+
+ document.getElementById("checkoutTotal").innerText=
+ "Total: ₱"+total.toFixed(2);
+}
+
+function changeQty(index,amount) {
+ cart[index].qty+=amount;
+
+ if(cart[index].qty<=0) {
+  cart.splice(index,1);
+ }
+
+ updateCart();
+}
+
+function removeItem(index) {
+ cart.splice(index,1);
+ updateCart();
+}
+
+function showCheckout() {
+ if(cart.length===0) {
+  alert("Your cart is empty!");
+  return;
+ }
+
+ document.getElementById("checkout").style.display="block";
+ updateCart();
+
+ document.getElementById("checkout").scrollIntoView({
+  behavior:"smooth"
+ });
+}
+
+document.querySelectorAll('input[name="payment"]').forEach(option=>{
+ option.addEventListener("change",function(){
+  document.getElementById("gcashInfo").style.display=
+  this.value==="GCash"?"block":"none";
+ });
+});
+
+document.getElementById("orderForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ if(cart.length===0) {
+  alert("Your cart is empty!");
+  return;
+ }
+
+ let name=document.getElementById("customer").value;
+ let phone=document.getElementById("phone").value;
+ let email=document.getElementById("email").value;
+ let address=document.getElementById("address").value;
+ let payment=document.querySelector('input[name="payment"]:checked').value;
+
+ let total=cart.reduce((sum,item)=>
+ sum+item.price*item.qty,0);
+
+ let summary=cart.map(item=>
+ `<p>${item.name} x ${item.qty} = ₱${(item.price*item.qty).toFixed(2)}</p>`
+ ).join("");
+
+ document.getElementById("confirmation").innerHTML=`
+ <div class="cart-item">
+ <h2>Thank You, ${name}!</h2>
+ <h3>Your Order Summary</h3>
+ ${summary}
+ <p><b>Phone:</b> ${phone}</p>
+ <p><b>Email:</b> ${email}</p>
+ <p><b>Address:</b> ${address}</p>
+ <p><b>Payment:</b> ${payment}</p>
+ <h2>Total: ₱${total.toFixed(2)}</h2>
+ <p>Your order summary has been created.
+ Please contact the boutique to confirm your order.</p>
+ </div>`;
+
+ cart=[];
+ updateCart();
+ this.reset();
+
+ document.getElementById("gcashInfo").style.display="none";
+});
+</script>
+
+</body>
+</html>
